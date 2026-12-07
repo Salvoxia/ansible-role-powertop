@@ -2,6 +2,7 @@
 name: CI
 'on':
   pull_request:
+  workflow_dispatch:
   push:
     paths-ignore:
       - 'README.md'
@@ -45,6 +46,7 @@ jobs:
           - debian13
           - ubuntu2204
           - ubuntu2404
+          - ubuntu2604
         ansible_core_version:
           - latest
     steps:

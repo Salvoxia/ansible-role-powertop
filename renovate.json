@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "labels": ["dependencies"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Powertop source tag",
+      "managerFilePatterns": ["/^defaults/main\\.yml$/"],
+      "matchStrings": ["powertop_source_tag: \"?v(?<currentValue>[^\"\\s]+)\"?"],
+      "depNameTemplate": "fenrus75/powertop",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "description": "libtraceevent / libtracefs source tags",
+      "managerFilePatterns": ["/^defaults/main\\.yml$/"],
+      "matchStrings": [
+        "powertop_(?<depName>libtrace(?:event|fs))_source_tag: \"?libtrace(?:event|fs)-(?<currentValue>[^\"\\s]+)\"?"
+      ],
+      "packageNameTemplate": "https://git.kernel.org/pub/scm/libs/libtrace/{{{depName}}}.git",
+      "datasourceTemplate": "git-tags",
+      "extractVersionTemplate": "^{{{depName}}}-(?<version>\\d+\\.\\d+(?:\\.\\d+)?)$",
+      "versioningTemplate": "semver-coerced"
+    }
+  ]
+}
